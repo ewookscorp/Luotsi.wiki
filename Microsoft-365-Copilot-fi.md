@@ -8,6 +8,8 @@ Luotsin Microsoft 365 Copilot -asetuspolku käyttää Copilot CLI:tä. Se on eri
 
 ## Ennen aloittamista
 
+**Tarvitset soveltuvan Microsoft 365 Copilot -tilauksen.** Kyseessä on Microsoftin maksullinen palvelu: oikean lisenssin pitää olla määritetty työtilillesi. Tavallinen Microsoft 365 -tilaus, ilmainen Copilot-chat tai Copilot CLI:n asentaminen ei anna tätä käyttöoikeutta. Varmista tarkka tilaus ja esikatseluoikeudet ylläpitäjältä ennen käyttöönottoa; Copilot-tilaus ei yksin takaa CLI-käyttöä tai kaiken käytön sisältymistä tilauksen hintaan.
+
 Microsoft 365 -mallit vaativat virallisen ohjeen mukaan Copilot CLI:n version 1.0.113 tai uudemman Windowsissa tai macOS:ssä, soveltuvan organisaation Microsoft 365 Copilot -käyttöoikeuden ja Frontier-saatavuuden. Organisaation ylläpitäjän pitää sallia Microsoft Copilot Code -kulutuskäytäntö, Copilot Frontier ja GitHub Copilot access (Frontier). Tarkista ajantasaiset ehdot [virallisesta kirjautumisohjeesta](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli).
 
 **Sinä tai organisaatiosi vastaatte palveluntarjoajan maksuista ja käyttörajoista.** Kulutuskäytäntö voi tarkoittaa käytön mukaan laskutusta. Luotsi ei sisällä Copilot-tilausta, maksa mallikutsuja tai muuta ylläpitäjän asetuksia. Luotsin mukana ei toimiteta minkään organisaation nimeä tai tilitietoja.

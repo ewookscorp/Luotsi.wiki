@@ -8,6 +8,8 @@ Luotsi connects through **Copilot CLI**, a separate command-line program. The Mi
 
 ## Before you start
 
+**An eligible Microsoft 365 Copilot subscription is required.** This is a paid Microsoft service: the appropriate license must be assigned to your work account. A standard Microsoft 365 subscription, free Copilot chat or installing Copilot CLI does not provide this entitlement. Check the exact subscription and preview eligibility with your administrator before setup; a Copilot subscription alone does not guarantee CLI access or that all usage is included.
+
 The current Microsoft 365 route requires Copilot CLI **1.0.113 or newer** on Windows or macOS, eligible organizational Microsoft 365 Copilot access and Frontier availability. An administrator must enable the Microsoft Copilot Code spending policy, Copilot Frontier and GitHub Copilot access (Frontier). Check the [official account requirements](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli) before starting.
 
 **You or your organization pay the provider's charges.** The spending policy may involve usage-based billing. Luotsi does not include a Copilot subscription, pay for requests or enable administrator settings. No organization or account is preconfigured.
