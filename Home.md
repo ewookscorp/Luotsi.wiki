@@ -1,8 +1,15 @@
 # Luotsin käyttöohjeet
 
-Vaiheittaiset ohjeet Luotsin käyttöönottoon omilla tunnuksilla.
+Luotsi on itsenäinen työpöydän tekoälyavustaja. Käytät omaa mallipalveluasi ja vastaat sen maksuista.
 
-- [[Microsoft 365 Copilot — asennus ja kirjautuminen|Microsoft-365-Copilot]]
-- [Luotsin verkkosivut](https://luotsi.ewooks.fi/)
+## Aloita tästä
 
-Vastaat itse valitsemasi mallipalvelun maksuista. Microsoft 365 -tuki on rajattu esikatselu.
+- [[Microsoft 365 Copilot — asennus ja kirjautuminen vaihe vaiheelta|Microsoft-365-Copilot]]
+- [Luotsin käyttöönotto](https://github.com/ewookscorp/Luotsi/blob/main/docs/GETTING_STARTED.fi.md)
+- [Liittimet: tiedostot, verkkosivut, GitHub ja Google](https://github.com/ewookscorp/Luotsi/blob/main/docs/CONNECTORS.fi.md)
+- [Mallipalvelut ja agentit](https://github.com/ewookscorp/Luotsi/blob/main/docs/PROVIDERS.md)
+- [Luotsin blogi](https://luotsi.ewooks.fi/blogi/)
+
+Microsoft 365 -tuki on rajattu esikatselu. Todellista kirjautumista ja mallikutsua ei ole vielä varmennettu Luotsissa.
+
+Ohjeiden lähde on repositorion docs-kansiossa.
