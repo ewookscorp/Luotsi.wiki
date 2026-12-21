@@ -1,9 +1,11 @@
 ## Luotsi
 
-[[Etusivu|Home]]
+[[Home]]
 
 [[Microsoft 365 Copilot|Microsoft-365-Copilot]]
 
-[Verkkosivujen ohjeet](https://luotsi.ewooks.fi/ohjeet/)
+[[Finnish Copilot guide|Microsoft-365-Copilot-fi]]
 
-[Blogi](https://luotsi.ewooks.fi/blogi/)
+[Website guides](https://luotsi.ewooks.fi/guides/)
+
+[Blog](https://luotsi.ewooks.fi/blog/)

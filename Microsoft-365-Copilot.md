@@ -1,129 +1,129 @@
-# Microsoft 365 Copilot Luotsissa — vaihe vaiheelta
+# Microsoft 365 Copilot in Luotsi: step by step
 
-Päivitetty 21.12.2026 · Luotsi 0.1.4 · Windows ja macOS
+Updated 21 December 2026 · Luotsi 0.1.4 · Windows and macOS
 
-Luotsin Microsoft 365 Copilot -asetuspolku käyttää Copilot CLI:tä. Se on eri ohjelma kuin selaimen Copilot tai Microsoft Copilot -työpöytäsovellus. GitHub Copilot ja Microsoft 365 Copilot käyttävät samaa CLI-agenttia, mutta tilit ja käyttöoikeudet ovat eri asioita.
+Luotsi connects through **Copilot CLI**, a separate command-line program. The Microsoft Copilot desktop app and browser chat do not replace it. GitHub Copilot and Microsoft 365 Copilot share a CLI agent but have separate account entitlements.
 
-**Tila: rajattu esikatselu.** Luotsin asetussivu ja CLI:n avaus on toteutettu ja testattu ilman oikeaa Microsoft 365 -tiliä. Microsoft 365 -kirjautumista, Entra-tilan tunnistusta ja oikeaa mallikutsua ei ole vielä varmennettu Luotsissa. Tämä ohje ei ole lupaus kaikkien organisaatiotilien toimivuudesta.
+**Restricted preview:** Luotsi's setup page and CLI launch path are implemented and tested without a real Microsoft 365 account. Microsoft 365 sign-in, Entra-only account detection and an actual model request through Luotsi still need verification.
 
-## Ennen aloittamista
+## Before you start
 
-Microsoft 365 -mallit vaativat virallisen ohjeen mukaan Copilot CLI:n version 1.0.113 tai uudemman Windowsissa tai macOS:ssä, soveltuvan organisaation Microsoft 365 Copilot -käyttöoikeuden ja Frontier-saatavuuden. Organisaation ylläpitäjän pitää sallia Microsoft Copilot Code -kulutuskäytäntö, Copilot Frontier ja GitHub Copilot access (Frontier). Tarkista ajantasaiset ehdot [virallisesta kirjautumisohjeesta](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli).
+The current Microsoft 365 route requires Copilot CLI **1.0.113 or newer** on Windows or macOS, eligible organizational Microsoft 365 Copilot access and Frontier availability. An administrator must enable the Microsoft Copilot Code spending policy, Copilot Frontier and GitHub Copilot access (Frontier). Check the [official account requirements](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli) before starting.
 
-**Sinä tai organisaatiosi vastaatte palveluntarjoajan maksuista ja käyttörajoista.** Kulutuskäytäntö voi tarkoittaa käytön mukaan laskutusta. Luotsi ei sisällä Copilot-tilausta, maksa mallikutsuja tai muuta ylläpitäjän asetuksia. Luotsin mukana ei toimiteta minkään organisaation nimeä tai tilitietoja.
+**You or your organization pay the provider's charges.** The spending policy may involve usage-based billing. Luotsi does not include a Copilot subscription, pay for requests or enable administrator settings. No organization or account is preconfigured.
 
-## 1. Asenna Copilot CLI
+## 1. Install Copilot CLI
 
-Valitse yksi seuraavista asennustavoista. Jos Luotsissa näkyy Copilotin **Asenna**-painike, voit käyttää sitä. Pelkkä Copilot-työpöytäsovellus ei riitä.
+Choose **one** installation method. If Luotsi shows an **Install** button for Copilot, you can use it. Otherwise install from your terminal.
 
-### Windows: PowerShell ja WinGet
+### Windows: PowerShell and WinGet
 
-Avaa Windowsin Käynnistä-valikosta **PowerShell**. Anna:
+Open **PowerShell** from the Windows Start menu and run:
 
 ```powershell
 winget install GitHub.Copilot
 ```
 
-Seuraa asentimen ohjeita. Sulje ja avaa pääte uudelleen asennuksen jälkeen. Sulje myös Luotsi kokonaan ja avaa se uudelleen, jotta se havaitsee uuden komentopolun.
+Follow the installer prompts. Close and reopen your terminal and Luotsi after installation so they can detect the updated command path.
 
 ### macOS: Homebrew
 
-Jos Homebrew on jo asennettu, avaa **Pääte** ja anna:
+If Homebrew is already installed, open **Terminal** and run:
 
 ```sh
 brew install --cask copilot-cli
 ```
 
-Sulje ja avaa pääte sekä Luotsi uudelleen asennuksen jälkeen. Luotsin macOS-pakettia ei ole vielä varmennettu tässä julkaisussa.
+Reopen Terminal and Luotsi afterward. A Luotsi macOS package has not yet been validated for this release.
 
-### Vaihtoehto: npm
+### Alternative: npm
 
-Jos koneellasi on jo Node.js 22 tai uudempi, voit käyttää WinGetin tai Homebrew'n sijaan komentoa:
+If you already have Node.js 22 or newer, you can use this instead of WinGet or Homebrew:
 
 ```sh
 npm install -g @github/copilot
 ```
 
-Katso tarvittaessa [CLI:n virallinen asennusohje](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli). Älä muuta organisaation asennusrajoituksia omin päin.
+See the [official installation guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) for other supported methods. Follow your organization's software installation rules.
 
-## 2. Tarkista asennus
+## 2. Check the installation
 
-Anna PowerShellissä tai macOS:n päätteessä:
+In PowerShell or Terminal, run:
 
 ```sh
 copilot --version
 ```
 
-Komennon pitää tulostaa versionumero. Microsoft Entra -tuki vaatii vähintään version **1.0.113**. Jos komentoa ei tunnisteta, asennus tai komentopolku ei ole vielä kunnossa; jatka alla olevasta vianhausta.
+You should see a version number. Microsoft Entra support requires at least **1.0.113**. If the command is not recognized, use the troubleshooting section before continuing.
 
-## 3. Avaa Copilot CLI Luotsista
+## 3. Open the CLI from Luotsi
 
-1. Avaa **Asetukset → Botit → Lisää mallipalvelu**.
-2. Hae **Microsoft 365 Copilot** ja avaa se. Sama valinta on ensikäynnistyksen tekoälyvalinnassa.
-3. Laita agentin kytkin päälle ja valitse **Tarkista uudelleen**.
-4. Paina **Avaa Copilot CLI**.
+1. Open **Settings → Bots → Add model service**.
+2. Search for **Microsoft 365 Copilot** and open its setup page. The same choice is available during first-run setup.
+3. Turn on the agent switch and choose **Check again**.
+4. Press **Open Copilot CLI**.
 
-Jos ikkunaan jää tavallinen Windowsin `C:\Users\…>`-kehote, kirjoita ensin:
+If the window shows only a normal Windows prompt such as `C:\Users\…>`, enter:
 
 ```sh
 copilot
 ```
 
-Paina Enter ja odota Copilot CLI:n omaa näkymää. Jos ohjelma pyytää vahvistamaan kansion luotettavuuden, hyväksy vain itse valitsemasi ja tuntemasi kansio.
+Press Enter and wait for Copilot CLI's own interface. If it asks whether to trust a folder, approve only a folder you chose and recognize.
 
-## 4. Kirjaudu omalla työtilillä
+## 4. Sign in with your work account
 
-Kirjoita **Copilot CLI:n sisällä**, ei tavalliseen Windowsin komentokehotteeseen:
+Enter this **inside Copilot CLI**, not at the normal Windows command prompt:
 
 ```text
 /login
 ```
 
-1. Paina Enter.
-2. Valitse **Your organization (Microsoft Entra)**, jos valinta on tarjolla.
-3. Seuraa CLI:n ohjeita ja kirjaudu selaimessa omalla työtililläsi.
-4. Palaa CLI:hin ja odota kirjautumisen valmistumista.
+1. Press Enter.
+2. Select **Your organization (Microsoft Entra)**, if offered.
+3. Follow the prompts and sign in with your own work account in the browser.
+4. Return to the CLI and wait for sign-in to finish.
 
-Komento `copilot login` on oletusarvoisesti GitHub-kirjautumista varten. Microsoft 365 -polussa käytetään interaktiivisen CLI:n `/login`-valikkoa ja Microsoft Entra -vaihtoehtoa. Luotsi ei pyydä kopioimaan salasanaa tai tokenia sovellukseen, GitHubiin tai tukipyyntöön.
+The standalone `copilot login` command defaults to GitHub authentication. For Microsoft 365, use the interactive `/login` menu and choose Microsoft Entra. Never paste passwords or access tokens into Luotsi, GitHub issues or support messages.
 
-## 5. Tarkista mallit ja palaa Luotsiin
+## 5. Choose a model and return to Luotsi
 
-Anna CLI:n sisällä:
+Inside the CLI, run:
 
 ```text
 /model
 ```
 
-Valitse käyttöoikeuksillesi sallittu malli. Palaa Luotsiin, paina **Tarkista uudelleen** ja valitse Copilot CLI agentiksi. Keskustelun **Malli ja palvelu** -valinta näyttää agentin Luotsille tarjoamat vaihtoehdot. Aloita halutessasi pienellä tehtävällä ilman luottamuksellista sisältöä; mallikutsu voi olla maksullinen.
+Choose a model permitted by your account. Return to Luotsi, press **Check again** and select the Copilot CLI agent. The chat's **Model & service** picker shows the choices the agent exposes to Luotsi. If you try a small task, use non-confidential test content; a model request may incur charges.
 
-Microsoft- ja GitHub-valinnat käyttävät samaa CLI-agenttia. CLI:n aktiivinen tili ja malli ratkaisevat käytettävän palvelun. Microsoft 365 -asetussivun avaaminen Luotsissa ei itsessään vaihda niitä.
+The Microsoft and GitHub setup entries share one CLI agent. Its active account and model determine the service used. Opening the Microsoft setup page does not itself switch accounts or models.
 
-## Jos jokin ei toimi
+## Troubleshooting
 
-### Ikkuna avautuu, mutta mitään ei tapahdu
+### A command window opens, but nothing happens
 
-Jos näkyy tavallinen komentokehote, kirjoita `copilot` ja paina Enter. Anna vasta Copilot CLI:n sisällä `/login`. Tyhjä CMD-ikkuna ei tarkoita, että olet kirjautunut.
+If it is a normal command prompt, type `copilot` and press Enter. Only enter `/login` once you are inside Copilot CLI. An open CMD window does not mean you are signed in.
 
-### Komentoa copilot ei tunnisteta
+### The copilot command is not recognized
 
-Asenna CLI kohdan 1 mukaan. Avaa pääte ja Luotsi uudelleen. Tarkista `copilot --version`. Jos asennus on organisaation estämä tai WinGet/Homebrew puuttuu, käytä virallista asennusohjetta tai pyydä ylläpitäjää asentamaan ohjelma.
+Install the CLI using step 1, reopen your terminal and Luotsi, then try `copilot --version`. If installation is blocked or your package manager is missing, follow the official installation guide or contact your administrator.
 
-### Microsoft Entra -vaihtoehto puuttuu
+### The Microsoft Entra option is missing
 
-Tarkista CLI:n versio ja organisaation oikeudet. Tavallinen Microsoft 365 -tilaus ei yksin takaa tätä esikatselutukea. Pyydä ylläpitäjää tarkistamaan Frontier-, CLI- ja kulutusasetukset. Luotsi ei voi myöntää näitä oikeuksia.
+Check your CLI version and your organization's eligibility. A standard Microsoft 365 subscription alone does not guarantee preview access. Ask an administrator to check Frontier, CLI and spending policies. Luotsi cannot grant these entitlements.
 
-### CLI toimii, mutta Luotsi näyttää Not logged in / Ei kirjautunut
+### The CLI works, but Luotsi says Not logged in
 
-Luotsin peritty kirjautumistilan tunnistus painottuu GitHub-tilaan. Entra-tilin tunnistus voi olla puutteellinen. Älä vaihda toisen henkilön tunnuksiin tai kopioi tokenia kiertääksesi ilmoituksen. Raportoi CLI:n versio ja virheilmoitus ilman salaisia arvoja; Microsoft 365 -toimivuus on vielä varmennettava.
+Luotsi's inherited status detection primarily recognizes GitHub accounts. Entra-only detection may be incomplete. Do not copy tokens or use someone else's credentials to work around the status. Report the CLI version and error message without secrets; Microsoft 365 support still needs account testing.
 
-### Haluan käyttää GitHub Copilotia
+### I want to use GitHub Copilot
 
-Valitse GitHub Copilot -kirjautuminen ja oma GitHub-tilisi, jolla on tarvittava Copilot-käyttöoikeus. Tämä on erillinen käyttöoikeuspolku; Microsoft 365 -tilaus ei automaattisesti sisällä GitHub Copilot -tilausta.
+Choose the GitHub sign-in method and use your own GitHub account with the appropriate Copilot entitlement. This is separate from the Microsoft 365 route.
 
-## Viralliset lähteet
+## Official references
 
-Tarkistettu 21.12.2026. Esikatselun ehdot voivat muuttua.
+Checked 21 December 2026. Preview requirements may change.
 
-- [Copilot CLI:n asennus](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
-- [Kirjautuminen ja Microsoft Entra -edellytykset](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli)
-- [Copilot CLI:n ACP-palvelin](https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server)
+- [Install Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
+- [Authentication and Microsoft Entra requirements](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli)
+- [Copilot CLI's ACP server](https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server)
