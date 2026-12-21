@@ -1,6 +1,6 @@
 # Microsoft 365 Copilot in Luotsi: step by step
 
-Updated 21 December 2026 · Luotsi 0.1.4 · Windows and macOS
+Updated 21 December 2026 · Luotsi 0.1.5 · Windows and macOS
 
 Luotsi connects through **Copilot CLI**, a separate command-line program. The Microsoft Copilot desktop app and browser chat do not replace it. GitHub Copilot and Microsoft 365 Copilot share a CLI agent but have separate account entitlements.
 
@@ -45,6 +45,8 @@ npm install -g @github/copilot
 ```
 
 See the [official installation guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) for other supported methods. Follow your organization's software installation rules.
+
+If you installed the CLI through Luotsi, use **Open Copilot CLI** in Luotsi. Version 0.1.5 starts the downloaded executable directly and sets its command path in that terminal. A separate terminal may not have this private installation on its PATH.
 
 ## 2. Check the installation
 

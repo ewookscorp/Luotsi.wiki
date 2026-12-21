@@ -1,6 +1,6 @@
 # Microsoft 365 Copilot Luotsissa — vaihe vaiheelta
 
-Päivitetty 21.12.2026 · Luotsi 0.1.4 · Windows ja macOS
+Päivitetty 21.12.2026 · Luotsi 0.1.5 · Windows ja macOS
 
 Luotsin Microsoft 365 Copilot -asetuspolku käyttää Copilot CLI:tä. Se on eri ohjelma kuin selaimen Copilot tai Microsoft Copilot -työpöytäsovellus. GitHub Copilot ja Microsoft 365 Copilot käyttävät samaa CLI-agenttia, mutta tilit ja käyttöoikeudet ovat eri asioita.
 
@@ -45,6 +45,8 @@ npm install -g @github/copilot
 ```
 
 Katso tarvittaessa [CLI:n virallinen asennusohje](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli). Älä muuta organisaation asennusrajoituksia omin päin.
+
+Jos asensit CLI:n Luotsin kautta, käytä Luotsin **Avaa Copilot CLI** -painiketta. Versio 0.1.5 käynnistää ladatun ohjelman suoraan ja asettaa sen komentopolun avautuvaan päätteeseen. Erillinen pääte ei välttämättä löydä tätä Luotsin omaa asennusta PATH-polultaan.
 
 ## 2. Tarkista asennus
 
