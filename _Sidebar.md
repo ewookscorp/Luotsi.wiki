@@ -6,6 +6,6 @@
 
 [[Finnish Copilot guide|Microsoft-365-Copilot-fi]]
 
-[Website guides](https://luotsi.ewooks.fi/guides/)
+[Website guides](https://luotsi.org/guides/)
 
-[Blog](https://luotsi.ewooks.fi/blog/)
+[Blog](https://luotsi.org/blog/)
